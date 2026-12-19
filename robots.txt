@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arjunkaundal4-rgb.github.io/smartcalc/sitemap.xml
