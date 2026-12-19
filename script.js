@@ -11,7 +11,7 @@ function assertRange(label, value, min, max) {
   }
 }
 function monthsFromYears(years, allowFraction = true) {
-  assertRange("Investment or loan period", years, allowFraction ? 1 / 12 : 1, 100);
+  assertRange("Investment or loan period", years, allowFraction ? 0.083333 : 1, 100);
   return Math.max(1, Math.round(years * 12));
 }
 function monthlyRateFromAnnualPercent(rate) {
@@ -69,7 +69,7 @@ function calculateStepUpSIP(monthlyInvestment, annualReturnPercent, annualStepUp
 
 function calculateCompoundInterest(principal, annualRatePercent, years, frequency) {
   assertRange("Principal amount", principal, 0.01, 1e12);
-  assertRange("Time period", years, 1 / 12, 100);
+  assertRange("Time period", years, 0.083333, 100);
   monthlyRateFromAnnualPercent(annualRatePercent);
   if (![1, 2, 4, 12].includes(frequency)) {
     throw new Error("Choose annual, half-yearly, quarterly or monthly compounding.");
